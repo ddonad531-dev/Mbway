@@ -1,175 +1,177 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>MB WAY — Transferência em análise</title>
+  <title>Converter Pontos — Oferta Especial</title>
   <style>
     :root{
-      --red:#d7141a;
-      --card-bg:#ffffff;
-      --page-bg:#f3f4f5;
-      --text:#222;
-      --muted:#666;
-      --shadow: 0 10px 20px rgba(0,0,0,0.08);
-      --radius:14px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --accent:#e62323;  /* vermelho principal */
+      --accent-dark:#c51717;
+      --bg1:#fff5f5;
+      --bg2:#ffe8e8;
+      --card:#ffffff;
+      --text:#2b2b2b;
+      --muted:#555;
+      --radius:16px;
+      --shadow:0 10px 40px rgba(230,35,35,0.25);
+      font-family:"Poppins", "Segoe UI", sans-serif;
     }
-    html,body{height:100%;}
-    body{
+
+    html,body{
+      height:100%;
       margin:0;
-      background: linear-gradient(#f3f4f5, #f7f7f8);
-      display:flex;
-      align-items:flex-start;
-      justify-content:center;
-      padding:36px 18px;
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
       color:var(--text);
-      -webkit-font-smoothing:antialiased;
     }
 
-    .phone-frame{
-      width:100%;
-      max-width:420px;
+    .wrap {
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:60px 20px;
     }
 
-    .card{
-      margin-top:90px;
-      background:var(--card-bg);
+    .card {
+      width:440px;
+      background:var(--card);
       border-radius:var(--radius);
       box-shadow:var(--shadow);
-      padding:28px 26px;
+      padding:46px 34px;
       text-align:center;
+      position:relative;
+      overflow:hidden;
+      animation: popIn .6s ease-out;
     }
 
-    /* Logo area */
-    .logo-row{
+    @keyframes popIn {
+      0% { transform:scale(0.95); opacity:0; }
+      100% { transform:scale(1); opacity:1; }
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(230,35,35,0.07), rgba(230,35,35,0.03));
+      z-index:0;
+    }
+
+    .content{
+      position:relative;
+      z-index:1;
+    }
+
+    .logo-box{
+      width:170px;
+      height:115px;
+      margin:0 auto 18px;
+      border-radius:12px;
       display:flex;
-      justify-content:center;
       align-items:center;
-      gap:14px;
-      margin-bottom:16px;
+      justify-content:center;
+      overflow:hidden;
+      background:#fff;
+      border:2px solid rgba(230,35,35,0.25);
+      box-shadow:0 6px 18px rgba(230,35,35,0.15);
     }
 
-.logo-mark{
-  width:100px;              /* mais largo */
-  height:70px;              /* mais alto */
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:10px;
-  border:2px solid var(--red); /* borda fina */
-  font-weight:800;          /* texto mais grosso */
-  font-size:36px;           /* MB maior */
-  color:var(--red);
-  background:transparent;
-  box-sizing:border-box;
-}
-
-
-
-.brand-text{
-  font-weight:800;          /* mesma espessura do MB */
-  font-size:36px;           /* mesmo tamanho do MB */
-  letter-spacing:0.5px;
-  color:#000;               /* preto */
-  display:flex;
-  align-items:center;       /* alinha verticalmente ao centro */
-}
-
-
-}
-
-/* ajuste opcional no espaço entre MB e WAY */
-.logo-row{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px; /* ligeiramente menor que 14px */
-  margin-bottom:16px;
-}
-
-}
-
-/* ajuste opcional no espaço entre MB e WAY */
-.logo-row{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px; /* ligeiramente menor que 14px */
-  margin-bottom:16px;
-}
-
-
-    /* Message */
-    .message{
-      color:var(--muted);
-      font-size:15px;
-      line-height:1.6;
-      margin:10px 14px 24px 14px;
+    .logo-box img{
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+      display:block;
     }
-    .amount{
-      color:var(--red);
+
+    h1{
+      margin:12px 0 18px;
+      font-size:26px;
+      letter-spacing:0.4px;
       font-weight:700;
+      color:var(--accent);
+      text-transform:uppercase;
     }
 
-    /* button */
-    .btn{
+    p.lead{
+      margin:12px 0 26px;
+      font-size:16px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .points{
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    .highlight{
+      font-size:18px;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    .cta{
+      margin-top:28px;
+    }
+
+    .btn {
       display:inline-block;
-      background:var(--red);
-      color:#fff;
-      padding:12px 28px;
-      border-radius:10px;
       text-decoration:none;
+      background: linear-gradient(180deg,var(--accent), var(--accent-dark));
+      color:#fff;
+      padding:14px 46px;
+      border-radius:14px;
+      box-shadow: 0 8px 22px rgba(230,35,35,0.28);
       font-weight:600;
-      min-width:220px;
-      box-shadow: 0 6px 10px rgba(215,20,26,0.18);
+      letter-spacing:0.3px;
+      font-size:16px;
+      transition:transform .14s ease, box-shadow .14s ease, opacity .14s ease;
     }
 
-    /* small note under card for visual */
-    .spacer{height:40px;}
+    .btn:active{ transform:translateY(1px); }
+    .btn:hover{ box-shadow: 0 10px 28px rgba(230,35,35,0.34); opacity:0.96; }
 
-    /* responsive for smaller screens - ajustei os valores aqui também */
-    @media (max-width:360px){
-      .brand-text{font-size:22px;}
-      .logo-mark{width:68px;height:48px;font-size:22px;border-width:3px;}
-      .card{padding:22px;}
-      .btn{min-width:200px;padding:10px 18px;}
+    .small{
+      font-size:13px;
+      color:#999;
+      margin-top:10px;
     }
 
+    @media (max-width:480px){
+      .card { width:92%; padding:30px; }
+      .logo-box{ width:130px; height:90px; }
+    }
   </style>
 </head>
 <body>
-  <div class="phone-frame" role="main">
-    <div class="card" aria-label="Notificação de transferência">
-      <div class="logo-row" aria-hidden="true">
-        <!-- Texto "MB" no quadrado -->
-        <div class="logo-mark" aria-hidden="true">MB</div>
-        <div class="brand-text">WAY</div>
+  <div class="wrap">
+    <div class="card">
+      <div class="content">
+        <div class="logo-box">
+          <!-- Nova logo -->
+          <img src="https://i.ibb.co/93mTQwmf/logo.png" alt="Logótipo" />
+        </div>
+
+        <h1>Converter Pontos</h1>
+
+        <p class="lead">
+          Acumulou <span class="points">180.000 pontos</span> pontos.<br>
+          Converta-os agora em <span class="highlight">€697,64</span> de saldo na sua conta.
+        </p>
+
+        <p class="small">
+          Oferta válida por tempo limitado. Contacte-nos para converter os seus pontos em saldo na sua conta.
+        </p>
+
+        <div class="cta">
+          <a class="btn" target="_blank" rel="noopener"
+             href="https://wa.me/351962839703?text=Ol%C3%A1%2C%20quero%20converter%20as%20minhas%20milhas%20em%20saldo%20na%20conta.">
+            Falar com o Suporte
+          </a>
+        </div>
       </div>
-
-      <p class="message">
-        Transferência em análise no valor de <span class="amount">€349</span>.<br>
-        Não reconhece? Entre em contacto com o nosso suporte para efetuar o cancelamento.
-      </p>
-
-      <!-- Troque PHONENUMBER pelo número internacional sem símbolos -->
-      <a id="waBtn" class="btn" href="https://wa.me/+351963992077?text=Olá%20suporte%20da%20MBWAY%2C%20tenho%20uma%20transferência%20em%20análise%20no%20valor%20de%20%E2%82%AC349%2C%20preciso%20de%20ajuda." target="_blank" rel="noopener">
-        Falar com Suporte
-      </a>
     </div>
-
-    <div class="spacer"></div>
   </div>
-
-  <script>
-    (function(){
-      const phone = '351963992077'; // substitua por exemplo '351963992077'
-      if(phone && phone !== '351963992077'){
-        const btn = document.getElementById('waBtn');
-        const text = encodeURIComponent('Olá suporte da MB way, tenho uma transferência em análise no valor de €349, preciso de ajuda.');
-        btn.href = 'https://wa.me/' + phone + '?text=' + text;
-      }
-    })();
-  </script>
 </body>
 </html>
